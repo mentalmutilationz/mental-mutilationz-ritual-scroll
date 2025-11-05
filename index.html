@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mental MutilationZ & Gruesome HallucinationZ - Ritualized Hub</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Cinzel:wght@400;700&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* === Root Colors & Fonts === */
+:root{
+  --bg:#070606;
+  --red:#e11b22;
+  --white:#f7f7f7;
+  --muted:#bdb8b8;
+  --accent-glow: 0 0 28px rgba(225,27,34,0.18), 0 0 6px rgba(255,255,255,0.02);
+  --container-w:900px;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:"Oswald",sans-serif;
+  background:var(--bg);
+  color:var(--muted);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* === Blood Smoke Overlay === */
+.blood-smoke{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  mix-blend-mode:screen;
+  opacity:0.65;
+}
+.blood-smoke::before,
+.blood-smoke::after{
+  content:"";
+  position:absolute;
+  inset:-10% -20% -10% -20%;
+  background:
+    radial-gradient(30% 20% at 10% 20%, rgba(225,27,34,0.20), transparent 10%),
+    radial-gradient(20% 12% at 80% 80%, rgba(255,255,255,0.02), transparent 12%),
+    linear-gradient(180deg, rgba(20,6,6,0.05), rgba(0,0,0,0.2));
+  filter: blur(32px) saturate(110%);
+  animation: drift 18s linear infinite;
+  transform-origin:center;
+}
+.blood-smoke::after{
+  background:
+    radial-gradient(35% 24% at 75% 10%, rgba(225,27,34,0.12), transparent 10%),
+    radial-gradient(30% 16% at 35% 85%, rgba(225,27,34,0.10), transparent 12%),
+    linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.3));
+  animation-duration: 28s;
+  animation-delay: -6s;
+}
+@keyframes drift{
+  0%{transform:translateY(-6%) rotate(-2deg) scale(1);}
+  50%{transform:translateY(6%) rotate(1deg) scale(1.02);}
+  100%{transform:translateY(-6%) rotate(-2deg) scale(1);}
+}
+
+/* === Main Container === */
+.wrap{
+  position:relative;
+  z-index:2;
+  max-width:var(--container-w);
+  margin:36px auto;
+  padding:36px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0));
+  border-radius:16px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.7);
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+/* Header */
+header{
+  text-align:center;
+  margin-bottom:36px;
+}
+header h1{
+  font-family:"Creepster", cursive;
+  font-size:36px;
+  line-height:1.2;
+  color:var(--white);
+  text-shadow: 0 2px 0 rgba(0,0,0,0.6), 0 6px 18px rgba(225,27,34,0.08);
+}
+header h1 .title-red{ color:var(--red);}
+header .subline{
+  font-family:"Cinzel", serif;
+  font-size:14px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* Sections */
+section{
+  margin-bottom:36px;
+}
+section h2, section h3{
+  font-family:"Creepster", cursive;
+  color:var(--white);
+  margin-bottom:12px;
+}
+section h3{ font-size:22px; }
+.lead{
+  font-family:"Cinzel", serif;
+  color:var(--red);
+  margin-bottom:12px;
+  font-size:16px;
+}
+p{
+  font-family:"Oswald", sans-serif;
+  color:var(--muted);
+  margin-bottom:12px;
+  font-size:14px;
+}
+.highlight{
+  color:var(--white);
+  background:linear-gradient(90deg, rgba(225,27,34,0.05), rgba(255,255,255,0));
+  padding:2px 6px;
+  border-radius:6px;
+  display:inline-block;
+  font-family:"Creepster", cursive;
+  font-size:15px;
+  letter-spacing:0.6px;
+}
+
+/* Buttons/links */
+.btn{
+  display:block;
+  text-decoration:none;
+  padding:14px 16px;
+  border-radius:10px;
+  font-family:"Oswald", sans-serif;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:600;
+  color:var(--white);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.16));
+  border: 1px solid rgba(225,27,34,0.12);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+  transition: transform .18s ease, box-shadow .18s ease, color .12s ease;
+  margin-bottom:12px;
+  position:relative;
+  overflow:hidden;
+}
+.btn::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:6px;
+  background:linear-gradient(90deg, rgba(225,27,34,0.9), rgba(225,27,34,0.6));
+  transform:translateY(120%);
+  transition:transform .3s cubic-bezier(.2,.9,.2,1);
+  pointer-events:none;
+}
+.btn:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(225,27,34,0.06);}
+.btn:hover::after{ transform:translateY(0%);}
+.btn .labelMain{display:block;font-size:15px;}
+.btn .labelSub{display:block;font-size:11px;color:var(--muted);opacity:0.9;margin-top:4px;font-weight:300;}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:24px 12px;
+  color:rgba(255,255,255,0.06);
+  font-size:12px;
+  margin-top:36px;
+}
+
+/* Scrollbar styling */
+.content-scroll{
+  max-height:75vh;
+  overflow-y:auto;
+  padding-right:8px;
+}
+.content-scroll::-webkit-scrollbar{ width:8px;}
+.content-scroll::-webkit-scrollbar-thumb{ background:var(--red); border-radius:4px;}
+.content-scroll::-webkit-scrollbar-track{ background:rgba(255,255,255,0.02);}
+</style>
+</head>
+<body>
+
+<div class="blood-smoke" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<header>
+<h1>
+<span class="title-white">Mental </span><span class="title-red">MutilationZ</span>
+&nbsp;&amp;&nbsp;
+<span class="title-white">Gruesome </span><span class="title-red">HallucinationZ</span>
+</h1>
+<div class="subline">Ritualized Underground Hub • Wear the Myth, Bleed the Truth, Whisper the Wicked.</div>
+</header>
+
+<section class="content-scroll">
+<h2>Our Unholy Testament</h2>
+<div class="lead">We are the shadows that dance in the margins of society.</div>
+<p>We are the outcasts, the rebels, the ones who refuse to be silenced by a world that demands conformity. MentalMutilationZ is not just a brand—it's a movement, a ritual, a sanctuary for those who embrace the darkness within.</p>
+<p>Born from the depths of underground horrorcore culture, we merge the grotesque with the beautiful, the macabre with the meaningful. Every design bleeds with intention. Every podcast episode whispers forbidden truths. Every artifact carries the weight of ancient mythology reimagined for the modern apocalypse.</p>
+<p>We stand with the Juggalos, the Dark Carnival disciples, the horror enthusiasts, and every soul who's ever felt like they don't belong. Here, you belong. Here, your scars are badges of honor. Here, your darkness is celebrated.</p>
+<p>We don't follow trends. We summon them from the abyss.</p>
+
+<h3>The Three Pillars</h3>
+<p><strong class="highlight">Authenticity Over Aesthetics</strong><br>We don't manufacture rebellion. We document it. Every piece is a genuine expression of underground culture.</p>
+<p><strong class="highlight">Community Over Commerce</strong><br>You're not a customer—you're family. This is a movement sustained by those who live it, not those who profit from it.</p>
+<p><strong class="highlight">Darkness As Liberation</strong><br>We embrace what society rejects. In the shadows, we find freedom. In horror, we find honesty.</p>
+
+<h3>Collections & Altars</h3>
+<p><strong>Designz That Bleed</strong> — Flagship collection where art meets atrocity. Inverted crosses, sacred geometry, cartoon demons, and typography that screams from the void. Premium heavyweight cotton, oversized fits, and hand-crafted prints.</p>
+<p><strong>Cryptic Chronic</strong> — For those who find spirituality in the smoke. Psychedelic color schemes, glow-in-the-dark elements, and designs inspired by shamanic visions and digital hallucinations.</p>
+<p><strong>Ancient AbominationZ</strong> — Where Lovecraftian horror meets streetwear. Tentacled typography, non-Euclidean patterns, and artifacts that look like they've been unearthed from cursed tombs.</p>
+<p><strong>Alive-in-Memory Memorials</strong> — Sacred collection honoring underground legends and personal losses. Custom memorial designs and portions of proceeds donated to mental health awareness.</p>
+
+<h3>Community & Rituals</h3>
+<p>Join the family — crews, meetups, and underground lore. Crew chat, forums, regional meetups, pop-up shops, and underground shows. Submit art, share your story, or become a featured voice on the podcast. Safe spaces moderated by the community, for the community.</p>
+
+<h3>Visual Altar — Instagram</h3>
+<p>@mental_mutilationz — Daily doses of horror art, crew updates, behind-the-scenes content, and ritualized drops. Tag #MentalMutilationZ to be featured.</p>
+
+<h3>Showcase & Submissions</h3>
+<p>Submit drawings, digital art, tattoos, photography, poetry, or short horror stories — selected submissions get featured on Instagram, podcast episodes, or turned into collaborative merchandise designs.</p>
+
+<h3>Links & Ritual Shop</h3>
+<a class="btn" href="https://mentalmutilationz.bigcartel.com" target="_blank"><span class="labelMain">Shop — Big Cartel</span><span class="labelSub">Limited drops & merch</span></a>
+<a class="btn" href="https://alive-in-memory-apparel.printify.me/" target="_blank"><span class="labelMain">Alive-in-Memory Apparel</span><span class="labelSub">Memorial & tribute pieces</span></a>
+<a class="btn" href="https://mentalmutilationz-apparel.printify.me/" target="_blank"><span class="labelMain">Main Apparel Line (Printify)</span><span class="labelSub">Designz That Bleed & Cryptic Chronic</span></a>
+<a class="btn" href="https://mentalmutilationz.myshopify.com/" target="_blank"><span class="labelMain">Full Shopify Store</span><span class="labelSub">All drops & exclusive gear</span></a>
+<a class="btn" href="https://beacons.ai/mentalmutilationz" target="_blank"><span class="labelMain">Beacons • Link Portal</span><span class="labelSub">All bios, links & socials</span></a>
+<a class="btn" href="https://instagram.com/mental_mutilationz" target="_blank"><span class="labelMain">Instagram</span><span class="labelSub">@mental_mutilationz • Visual Altar</span></a>
+
+</section>
+
+<footer>
+&copy; 2025 Mental MutilationZ. Wear the Myth, Bleed the Truth, Whisper the Wicked.
+</footer>
+
+</div>
+
+</body>
+</html>
